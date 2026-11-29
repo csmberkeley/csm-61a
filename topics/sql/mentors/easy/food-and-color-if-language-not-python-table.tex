@@ -1,0 +1,40 @@
+\begin{blocksection}
+\part Write a query that lists the food and the color of every person whose
+favorite language is \emph{not} Python.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|c|}
+ \hline
+ \textbf{Food} & \textbf{Color} \\
+ \hline
+ Pork Bulgogi & Navy Blue \\
+ \hline
+ Pasta & Teal \\
+ \hline
+ Fries & Sky Blue \\
+ \hline
+ Popcorn & Blue \\
+ \hline
+\end{tabular}
+\end{center}
+
+\begin{solution}[1in]
+\begin{lstlisting}
+SELECT food, color
+  FROM mentors
+  WHERE language != 'Python';
+
+-- With aliasing (treating the table as a Python object) --
+SELECT m.food, m.color
+  FROM mentors as m
+  WHERE m.language <> 'Python';
+\end{lstlisting}
+\end{solution}
+\end{blocksection}
+
+\begin{blocksection}
+\begin{guide}
+This is a simpler SQL problem that serves as a status check for if your students are caught up with SQL. Might be good to recap SQL keywords such as select, from, where, order by, and limit here.
+\end{guide}
+\end{blocksection}
