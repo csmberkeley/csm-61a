@@ -1,0 +1,27 @@
+\begin{blocksection}
+\part Write a query that returns the collective weight and species of animals in a group where there is more than one animal of a particular species in a group, and the collective weight of the animals in the group is less than 2000.
+
+Your query should yield the following result.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|c|}
+ \hline
+ \textbf{Total Weight} & \textbf{Species} \\
+ \hline
+ 91 & dog \\
+ \hline
+ 229 & pig \\
+ \hline
+ 1618 & tiger \\
+ \hline
+\end{tabular}
+\end{center}
+
+\begin{solution}[1.5in]
+\begin{lstlisting}
+SELECT SUM(weight), species FROM animals
+    GROUP BY species HAVING COUNT(*) > 1 and SUM(weight) < 2000;
+\end{lstlisting}
+\end{solution}
+\end{blocksection}

@@ -1,0 +1,58 @@
+\documentclass{exam}
+\usepackage{../../commonheader}
+\lstset{language=SQL}
+
+%%% CHANGE THESE %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\discnumber{14}
+\title{SQL}
+\date{November 30 -- December 4, 2026}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+\maketitle\rule{\textwidth}{0.15em}
+
+\begin{guide}
+    \textbf{Recommended Timeline}
+    \begin{itemize}
+        \item SQL minilecture: 10 minutes
+        \item Q1 (Mentors): 10 minutes
+        \item Q2 (Circus): 20 minutes
+        \item Q3 (Fish): 20 minutes
+    \end{itemize}
+    Note: The SQL mini-lecture is repeated from the last worksheet for those sections that were cancelled due to Thanksgiving. Same goes for the 61A Content Team question (Q1).
+\end{guide}
+
+\section{SQL}
+% \subimport{../../topics/sql/text/}{intro.tex}
+% \newpage
+\begin{questions}
+  \question
+  \subimport{../../topics/sql/mentors/}{table-spaced.tex}
+  \begin{parts}
+    \subimport{../../topics/sql/mentors/easy/}{alphabetical-table.tex}
+    \subimport{../../topics/sql/mentors/easy/}{food-and-color-if-language-not-python-table.tex}
+  \end{parts}
+
+  \newpage
+  \question
+  \subimport{../../topics/sql/circus/}{text.tex}
+  \subimport{../../topics/sql/circus/}{table-spaced.tex}
+  \begin{parts}
+    \subimport{../../topics/sql/circus/}{elevator-table.tex}
+    \subimport{../../topics/sql/circus/}{trucks-revised-table.tex}
+  \end{parts}
+  
+  \newpage
+  \question 
+  \subimport{../../topics/sql/fish/text/}{intro.tex}
+  \subimport{../../topics/sql/fish/tables/}{fish.tex}
+  \subimport{../../topics/sql/fish/tables/}{competitor.tex}
+  \begin{parts}
+    \subimport{../../topics/sql/fish/easy/}{most-populated-species.tex}
+    \subimport{../../topics/sql/fish/easy/}{number-fish.tex}
+    \subimport{../../topics/sql/fish/easy/}{most-pieces-per-price-single-sol.tex}
+    \subimport{../../topics/sql/fish/medium/}{competitor.tex}
+  \end{parts}
+\end{questions}
+
+\end{document}
