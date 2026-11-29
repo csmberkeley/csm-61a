@@ -2,6 +2,9 @@
 to \lstinline$apply$ in \lstinline{evaluator.gleam} made when \lstinline{run} calls
 \lstinline{draw} in each program below. (\lstinline{run} evaluates the body of
 \lstinline{draw} directly, so \lstinline{draw} itself is not an \lstinline$apply$.)
+For each program, count the calls made while evaluating that program, then choose
+one number from each row of the table. The numbers in the table are answer choices,
+not calls to add together.
 
 \begin{parts}
 \begin{blocksection}
@@ -28,11 +31,13 @@ eval abs(3)
   eval abs
   eval 3
   apply abs to 3 → 3
+
+result: 3
 \end{lstlisting}
 \end{solution}
 \end{blocksection}
 
-\vspace{0.75\baselineskip}
+\vspace{0.25\baselineskip}
 \begin{blocksection}
 \part \begin{lstlisting}
 fn draw(shape_slider: Int) -> Point {
@@ -61,11 +66,13 @@ eval Point(1, 2)
   eval 1
   eval 2
   apply Point to 1, 2 → Point(1, 2)
+
+result: Point(1, 2)
 \end{lstlisting}
 \end{solution}
 \end{blocksection}
 
-\vspace{0.75\baselineskip}
+\vspace{0.25\baselineskip}
 \begin{blocksection}
 \part \begin{lstlisting}
 fn twin(x: Int) -> Point {
@@ -97,12 +104,14 @@ eval twin(abs(3))
       eval x
       eval x
       apply Point to 3, 3 → Point(3, 3)
-  apply twin to 3 → Point(3, 3)
+  apply twin to 3 → Point(3, 3) // same call as apply twin to 3
+
+result: Point(3, 3)
 \end{lstlisting}
 \end{solution}
 \end{blocksection}
 
-\vspace{0.75\baselineskip}
+\vspace{0.25\baselineskip}
 \begin{blocksection}
 \part \begin{lstlisting}
 fn pair(x: Int, y: Int) -> Point {
@@ -140,7 +149,9 @@ eval pair(abs(3), case True { True -> 2 False -> 0 })
       eval x
       eval y
       apply Point to 3, 2 → Point(3, 2)
-  apply pair to 3, 2 → Point(3, 2)
+  apply pair to 3, 2 → Point(3, 2) // same call as apply pair to 3, 2
+
+result: Point(3, 2)
 \end{lstlisting}
 \end{solution}
 \end{blocksection}
@@ -157,6 +168,5 @@ eval pair(abs(3), case True { True -> 2 False -> 0 })
 	\item For a \lstinline{Builtin}, \lstinline$apply$ just calls its \lstinline{run} function. A \lstinline{UserFn} \lstinline$eval$s its body in a new frame. Higher-order built-ins like \lstinline{list.map} call \lstinline$apply$ on the function they are given, once per element.
 	\item Be very conscious about not accidentally evaluating the expressions yourself when you are counting; that's the interpreter's job!
 	\item It might help to count the expressions by \lstinline$apply$ groups, i.e. count all of \lstinline$eval$ for one \lstinline$apply$able group and then move onto the next.
-	\item Consider referencing Josh's helpful \href{https://drive.google.com/file/d/1YH6eaOAzPx8MC0fO60bIbq9oZipC2lEd/view}{walkthrough video}.
 \end{itemize}
 \end{guide}

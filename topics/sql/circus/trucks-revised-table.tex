@@ -1,0 +1,40 @@
+\begin{blocksection}
+\part To take the animals to their new habitats, the zoologists load the animals into trucks. The zoologists would like to reduce the number of trips taken by pairing up the animals for the trip (species does not matter). However, the trucks have two restrictions:
+\begin{enumerate}
+    \item The maximum height of any animal is 5.0.
+    \item The total weight of both animals cannot exceed 300.
+\end{enumerate}
+
+Write a query which will yield all possible pairings in a table (which is basically the table below). To match the table below, make sure that the left column animals' names come earlier in the alphabet than their partners.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|c|}
+ \hline
+ \textbf{Name} & \textbf{Partner} \\
+ \hline
+ Buddy & Dug \\
+ \hline
+ Buddy & Phil \\
+ \hline
+ Buddy & Wilbur \\
+ \hline
+ Dug & Phil \\
+ \hline
+ Dug & Wilbur \\
+ \hline
+ Phil & Wilbur \\
+ \hline
+\end{tabular}
+\end{center}
+
+\begin{solution}[1in]
+\begin{lstlisting}
+SELECT a.name, b.name 
+    FROM animals AS a, animals AS b 
+    WHERE a.name < b.name AND a.weight + b.weight <= 300 AND a.height <= 5 AND b.height <= 5
+    ORDER BY a.name, b.name;
+\end{lstlisting}
+\end{solution}
+\end{blocksection}
+    

@@ -1,0 +1,34 @@
+\begin{blocksection}
+\part Write a query that has the same data, but alphabetizes the rows by name.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|c|c|c|c|c|}
+ \hline
+ \textbf{Name} & \textbf{Food} & \textbf{Color} & \textbf{Editor} & \textbf{Language} & \textbf{Animal} \\
+ \hline
+ Adit & Protein Bar & Black & Vim & Python & Gorilla \\
+ \hline
+ Aiko & Fries & Sky Blue & VSCode & Java & Cat \\
+ \hline
+ Alyssa & Pork Bulgogi & Navy Blue & Vim & Java & Sea Otter \\
+ \hline
+ Aurelia & Dumpling & Pastel Yellow & VSCode & Python & Panda \\
+ \hline
+ Esther & Goldfish & Pastel Pink & VSCode & Python & Bunny \\
+ \hline
+ Kaelyn & Popcorn & Blue & VSCode & Java & Panda \\
+ \hline
+ Vibha & Pasta & Teal & VSCode & Java & Naked Mole Rat \\
+ \hline
+\end{tabular}
+\end{center}
+
+\begin{solution}[1in]
+\begin{lstlisting}
+SELECT * 
+FROM mentors 
+ORDER BY name;
+\end{lstlisting}
+\end{solution}
+\end{blocksection}
